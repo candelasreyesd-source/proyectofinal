@@ -15,7 +15,7 @@ body {
     color: #2c1e1a;
     /* Elimina los márgenes exteriores por defecto del navegador */
     margin: 0;
-    /* Obliga al body a medir como mínimo el 100% del alto de la ventana (soluciona el footer flotante) */
+    /* Obliga al body a medir como mínimo el 100% del alto del ventana (soluciona el footer flotante) */
     min-height: 100vh;
     /* Activa Flexbox para apilar header, nav, main y footer verticalmente */
     display: flex;
@@ -127,12 +127,14 @@ h2 {
 
 /* ===== FORMULARIOS, INPUTS Y BOTONES ===== */
 
-/* Disposición general de los formularios principales */
+/* Disposición general de los formularios principales (centrados) */
 section > form {
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
+    width: 100%;
     max-width: 500px;
+    margin: 1rem auto;
 }
 
 /* Estilo de las etiquetas <label> */
