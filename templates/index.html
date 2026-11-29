@@ -1,0 +1,326 @@
+<!-- Declara que el documento sigue el estándar HTML5 (debe ir siempre en la línea 1 para pasar W3C) -->
+<!DOCTYPE html>
+<!-- Etiqueta raíz del documento; lang="es" especifica que el contenido está en español -->
+<html lang="es">
+<!-- Contiene metadatos, enlaces a hojas de estilo y configuración de la pestaña -->
+<head>
+    <!-- Define la codificación UTF-8 para mostrar tildes, ñ y símbolos especiales -->
+    <meta charset="UTF-8">
+    <!-- Configura el área visible para que la página sea responsiva en teléfonos y tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Establece el título que se muestra en la pestaña del navegador -->
+    <title>ÉBANO - Casa del Café</title>
+    <!-- Enlaza el archivo CSS externo ubicado en static/css/style.css mediante Flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Define la paleta de colores corporativa mediante variables CSS internas -->
+    <style>
+        /* Selector raíz donde se declaran los colores principales de Ébano */
+        :root {
+            /* Color café muy oscuro para encabezados y pie de página */
+            --ebano-oscuro: #2c1e1a;
+            /* Color café tostado para botones y bordes */
+            --ebano-cafe: #4e342e;
+            /* Color crema suave para el fondo general */
+            --ebano-crema: #f5efe6;
+            /* Color dorado cálido para acentos y enlaces activos */
+            --ebano-acento: #c89f65;
+        }
+    </style>
+    <!-- Vincula el favicon (ícono de la pestaña) unificado en todas las vistas -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon.png') }}">
+</head>
+<!-- Cuerpo visible de la página; itemscope e itemtype añaden datos estructurados Schema.org de cafetería -->
+<body itemscope itemtype="https://schema.org/CafeOrCoffeeShop">
+    <!-- Encabezado principal del sitio web -->
+    <header>
+        <!-- Gráfico vectorial escalable (SVG) que dibuja el logotipo de una taza de café -->
+        <svg width="48" height="48" viewBox="0 0 64 64" role="img" aria-label="Logo vectorial de taza de café Ébano">
+            <!-- Trazo vectorial del cuerpo de la taza -->
+            <path d="M12 22h32v18a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14V22z" fill="#3e2723" stroke="#d7ccc8" stroke-width="3"/>
+            <!-- Trazo vectorial del asa derecha de la taza -->
+            <path d="M44 26h6a6 6 0 0 1 0 12h-6" fill="none" stroke="#d7ccc8" stroke-width="3"/>
+            <!-- Trazo vectorial de las líneas de vapor caliente -->
+            <path d="M22 14c0-4 4-4 4-8M32 14c0-4 4-4 4-8" fill="none" stroke="#d7ccc8" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <!-- Título principal del sitio (único h1 por página); itemprop="name" identifica el nombre para Schema.org -->
+        <h1 itemprop="name">ÉBANO</h1>
+        <!-- Eslogan con entidad &mdash; (guion largo) y ubicación marcada con itemprop="address" -->
+        <p>Casa de Café &mdash; <span itemprop="address">Romita, Guanajuato</span></p>
+    </header>
+
+    <!-- Barra de navegación principal con atributo ARIA role="navigation" para accesibilidad -->
+    <nav role="navigation" aria-label="Navegación principal">
+        <!-- Enlace a la página principal -->
+        <a href="/">Inicio</a>
+        <!-- Enlace ancla hacia la sección del menú usando la entidad &rarr; (flecha derecha) -->
+        <a href="#menu">Menú &rarr;</a>
+        <!-- Enlace ancla hacia la sección del mapa de ubicación -->
+        <a href="#ubicacion">Ubicación</a>
+        <!-- Condicional Jinja2: muestra el acceso al Panel solo si el usuario tiene rol de administrador -->
+        {% if session.get('rol') == 'admin' %}
+            <!-- Enlace al panel CRUD -->
+            <a href="/dashboard">Panel</a>
+        {% endif %}
+        <!-- Enlace para cerrar sesión mostrando el nombre del usuario logueado -->
+        <a href="/logout">Cerrar Sesión ({{ usuario }})</a>
+    </nav>
+
+    <!-- Contenedor del contenido principal y único de la página -->
+    <main>
+        <!-- Primera sección: bienvenida e Image Map interactivo -->
+        <section id="bienvenida">
+            <!-- Subtítulo de la sección -->
+            <h2>Bienvenidos a Ébano</h2>
+            <!-- Párrafo descriptivo marcado con itemprop="description" para buscadores -->
+            <p itemprop="description">Ébano es una cafetería de especialidad. Café de origen, ambiente tranquilo y hecho con cariño en Romita.</p>
+            <!-- Instrucción para que el usuario interactúe con las zonas del Image Map -->
+            <p>Haz clic en la parte superior, el centro o la base de la imagen para navegar por el sitio:</p>
+            <!-- Imagen con atributo alt descriptivo, dimensiones enteras sin 'px' y vinculada al mapa '#mapa-ebano' -->
+            <img src="{{ url_for('static', filename='img/cafe.jpg') }}"
+                 alt="Taza de café de Ébano sobre mesa de madera"
+                 width="500" height="600"
+                 usemap="#mapa-ebano">
+            <!-- Mapa de imagen que define 3 zonas clickeables sobre 'cafe.jpg' -->
+            <map name="mapa-ebano">
+                <!-- Zona 1: rectángulo superior (x1,y1,x2,y2) que dirige al menú -->
+                <area shape="rect" coords="0,0,500,200" href="#menu" alt="Ir al menú de Ébano">
+                <!-- Zona 2: círculo central (cx,cy,radio) que dirige al proceso de preparación -->
+                <area shape="circle" coords="250,350,100" href="#preparacion" alt="Ver cómo preparamos tu café">
+                <!-- Zona 3: rectángulo inferior que dirige a la sección de ubicación -->
+                <area shape="rect" coords="0,480,500,600" href="#ubicacion" alt="Ver ubicación en Google Maps">
+            </map>
+        </section>
+
+        <!-- Artículo semántico independiente que describe el proceso de preparación -->
+        <article id="preparacion">
+            <!-- Título del artículo -->
+            <h2>Cómo preparamos tu café</h2>
+            <!-- Lista ordenada (ol) que muestra los pasos numerados -->
+            <ol>
+                <!-- Paso 1 -->
+                <li>Seleccionamos el grano de origen</li>
+                <!-- Paso 2 -->
+                <li>Molemos al momento</li>
+                <!-- Paso 3 -->
+                <li>Extraemos con método de filtrado</li>
+                <!-- Paso 4 -->
+                <li>Servimos en taza de cerámica</li>
+            </ol>
+        </article>
+
+        <!-- Sección con lista no ordenada sobre las ventajas de la cafetería -->
+        <section>
+            <!-- Título de la sección -->
+            <h2>Por qué Ébano</h2>
+            <!-- Lista no ordenada (ul) con viñetas -->
+            <ul>
+                <!-- Elemento 1 -->
+                <li>Café 100% mexicano</li>
+                <!-- Elemento 2 -->
+                <li>Ambiente tranquilo para estudiar</li>
+                <!-- Elemento 3 -->
+                <li>Postres artesanales</li>
+                <!-- Elemento 4 -->
+                <li>Wi-Fi gratis</li>
+            </ul>
+        </section>
+
+        <!-- Sección del menú dinámico alimentado desde MongoDB -->
+        <section id="menu">
+            <!-- Título de la sección del menú -->
+            <h2>Nuestro Menú</h2>
+
+            <!-- Recupera mensajes flash enviados desde Flask (por ejemplo, confirmación de pedido) -->
+            {% with mensajes = get_flashed_messages() %}
+                <!-- Verifica si existen mensajes pendientes por mostrar -->
+                {% if mensajes %}
+                    <!-- Contenedor con role="alert" para que los lectores de pantalla lean el aviso al instante -->
+                    <div role="alert">
+                        <!-- Recorre cada mensaje flash -->
+                        {% for m in mensajes %}
+                            <!-- Imprime el mensaje resaltado en negritas -->
+                            <p><strong>{{ m }}</strong></p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Tabla estructurada para presentar los productos del catálogo -->
+            <table>
+                <!-- Encabezado de la tabla -->
+                <thead>
+                    <!-- Fila de títulos de columna -->
+                    <tr>
+                        <th>Producto</th>
+                        <th>Descripción</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Pedir</th>
+                    </tr>
+                </thead>
+                <!-- Cuerpo de la tabla con los registros dinámicos -->
+                <tbody>
+                    <!-- Ciclo Jinja2 que genera una fila por cada producto en MongoDB -->
+                    {% for p in productos %}
+                    <tr>
+                        <!-- Muestra el nombre del producto -->
+                        <td>{{ p.nombre }}</td>
+                        <!-- Muestra la descripción del producto -->
+                        <td>{{ p.descripcion }}</td>
+                        <!-- Muestra la categoría (Bebida / Postre) -->
+                        <td>{{ p.categoria }}</td>
+                        <!-- Muestra el precio usando la entidad HTML &dollar; -->
+                        <td>&dollar;{{ p.precio }}</td>
+                        <!-- Celda con mini formulario para ordenar ese producto -->
+                        <td>
+                            <!-- Envía por POST la cantidad elegida a la ruta /pedir/id -->
+                            <form action="/pedir/{{ p._id }}" method="POST">
+                                <!-- Etiqueta accesible enlazada mediante 'for' al id único del input -->
+                                <label for="cant-{{ p._id }}">Cant.</label>
+                                <!-- Campo numérico para elegir entre 1 y 20 unidades -->
+                                <input type="number" id="cant-{{ p._id }}" name="cantidad" value="1" min="1" max="20" aria-required="true">
+                                <!-- Botón para confirmar el pedido -->
+                                <button type="submit">Pedir</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Sección que muestra el historial de pedidos del cliente logueado -->
+        <section>
+            <!-- Título de la sección -->
+            <h2>Mis Pedidos</h2>
+            <!-- Verifica si el usuario tiene pedidos registrados en MongoDB -->
+            {% if mis_pedidos %}
+            <!-- Tabla con el historial de órdenes del cliente -->
+            <table>
+                <!-- Encabezado de la tabla de pedidos -->
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <!-- Cuerpo de la tabla de pedidos -->
+                <tbody>
+                    <!-- Recorre cada pedido del cliente -->
+                    {% for ped in mis_pedidos %}
+                    <tr>
+                        <!-- Fecha y hora del pedido -->
+                        <td>{{ ped.fecha }}</td>
+                        <!-- Nombre del producto ordenado -->
+                        <td>{{ ped.producto_nombre }}</td>
+                        <!-- Cantidad solicitada -->
+                        <td>{{ ped.cantidad }}</td>
+                        <!-- Monto total calculado con entidad &dollar; -->
+                        <td>&dollar;{{ ped.total }}</td>
+                        <!-- Estado actual ('Pendiente' o 'Entregado') -->
+                        <td>{{ ped.estado }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+                <!-- Mensaje mostrado cuando el cliente aún no realiza pedidos -->
+                <p>Aún no has realizado ningún pedido.</p>
+            {% endif %}
+        </section>
+
+        <!-- Sección multimedia con etiquetas nativas de HTML5 -->
+        <section>
+            <!-- Título de la sección multimedia -->
+            <h2>Conoce Ébano</h2>
+            <!-- Reproductor nativo de video con controles y ancho numérico sin 'px' -->
+            <video controls width="500">
+                <!-- Fuente del archivo de video MP4 -->
+                <source src="{{ url_for('static', filename='img/ebano.mp4') }}" type="video/mp4">
+                <!-- Texto alternativo si el navegador no soporta video HTML5 -->
+                Tu navegador no soporta video.
+            </video>
+            <!-- Texto introductorio para el reproductor de audio -->
+            <p>Escucha el ambiente de Ébano:</p>
+            <!-- Reproductor nativo de audio con controles -->
+            <audio controls preload="auto"> >
+                <!-- Fuente del archivo de audio con tipo MIME válido -->
+                <source src="static/img/ambiente1.mp3" type="audio/mp3">
+                <!-- Texto alternativo si el navegador no soporta audio HTML5 -->
+                Tu navegador no soporta audio.
+            </audio>
+        </section>
+
+        <!-- Sección de ubicación con mapa incrustado (iFrame) y Geolocation API -->
+        <section id="ubicacion">
+            <!-- Título de la sección -->
+            <h2>Encuéntranos</h2>
+            <!-- Ventana incrustada (iFrame) de Google Maps con atributo title obligatorio para accesibilidad -->
+            <iframe
+                title="Ubicación de Ébano en Google Maps"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3728.4289519442304!2d-101.5073774293148!3d20.854753843977196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842b85506bc9cb43%3A0x1bed76fbb49484b9!2sCECYTE%20Guanajuato%20Plantel%20Romita!5e0!3m2!1ses-419!2smx!4v1795660964917!5m2!1ses-419!2smx"
+                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+
+            <!-- Invitación para usar la HTML Geolocation API -->
+            <p>¿Quieres conocer tus coordenadas actuales para llegar a Ébano?</p>
+            <!-- Botón que dispara la consulta de ubicación en JavaScript -->
+            <button type="button" id="btnUbicacion">Detectar mi ubicación</button>
+            <!-- Párrafo dinámico; aria-live="polite" hace que el lector de pantalla lea el resultado al actualizarse -->
+            <p id="resultadoUbicacion" aria-live="polite"></p>
+        </section>
+
+        <!-- Contenido complementario (aside) con el horario de atención -->
+        <aside>
+            <!-- Título del bloque lateral -->
+            <h2>Horario</h2>
+            <!-- Horario marcado con itemprop="openingHours" para Schema.org -->
+            <p itemprop="openingHours">Lunes a Sábado &mdash; 8:00 a.m. a 8:00 p.m.</p>
+        </aside>
+    </main>
+
+    <!-- Pie de página con entidades HTML: &copy;, &reg;, &mdash;, &hearts; y &middot; -->
+    <footer>
+        <p>&copy; 2026 Ébano Casa del Café &reg; &mdash; Hecho con &hearts; en Romita &middot; Todos los derechos reservados</p>
+    </footer>
+
+    <!-- Script de JavaScript que implementa la Geolocation API del navegador -->
+    <script>
+        // Obtiene la referencia al botón mediante su identificador
+        const btnUbicacion = document.getElementById('btnUbicacion');
+        // Obtiene la referencia al párrafo donde se mostrarán las coordenadas
+        const resultado = document.getElementById('resultadoUbicacion');
+
+        // Agrega un escuchador de eventos para ejecutar el código al hacer clic
+        btnUbicacion.addEventListener('click', () => {
+            // Comprueba si el objeto navigator tiene disponible la API de geolocalización
+            if ('geolocation' in navigator) {
+                // Solicita la posición geográfica actual al dispositivo del usuario
+                navigator.geolocation.getCurrentPosition(
+                    // Callback de éxito: recibe el objeto 'pos' con las coordenadas
+                    (pos) => {
+                        // Extrae la latitud y la redondea a 4 decimales
+                        const lat = pos.coords.latitude.toFixed(4);
+                        // Extrae la longitud y la redondea a 4 decimales
+                        const lon = pos.coords.longitude.toFixed(4);
+                        // Muestra las coordenadas obtenidas dentro del párrafo HTML
+                        resultado.textContent = `Tu ubicación actual: Latitud ${lat} | Longitud ${lon}`;
+                    },
+                    // Callback de error: se ejecuta si el usuario niega el permiso de ubicación
+                    () => {
+                        // Informa al usuario que no se pudo acceder a su ubicación
+                        resultado.textContent = 'No se pudo obtener tu ubicación (permiso denegado).';
+                    }
+                );
+            } else {
+                // Informa si el navegador es antiguo y no soporta geolocalización
+                resultado.textContent = 'Tu navegador no soporta geolocalización.';
+            }
+        });
+    </script>
+</body>
+</html>

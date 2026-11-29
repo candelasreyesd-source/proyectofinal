@@ -1,0 +1,140 @@
+<!-- DOCTYPE HTML5 -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro &mdash; ÉBANO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+</head>
+<body>
+    <header>
+        <h1>ÉBANO</h1>
+        <p>Crea tu cuenta</p>
+    </header>
+<!-- Declara que el documento es HTML5 válido -->
+<!DOCTYPE html>
+<!-- Etiqueta raíz en español -->
+<html lang="es">
+<!-- Cabecera con metadatos, estilos y favicon -->
+<head>
+    <!-- Codificación UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- Vista adaptable a celulares -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título de la pestaña -->
+    <title>Registro &mdash; ÉBANO</title>
+    <!-- Enlace a los estilos CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Enlace al favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon.png') }}">
+</head>
+<!-- Cuerpo visible de la página -->
+<body>
+    <!-- Encabezado principal -->
+    <header>
+        <h1>ÉBANO</h1>
+        <p>Crea tu cuenta</p>
+    </header>
+
+    <!-- Barra de navegación con rol ARIA -->
+    <nav role="navigation" aria-label="Navegación principal">
+        <a href="/">Inicio</a>
+        <a href="/login">Iniciar Sesión</a>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main>
+        <!-- Sección del formulario de registro -->
+        <section>
+            <h2>Crear cuenta</h2>
+            <!-- Bloque de alertas flash (por ejemplo, si el correo ya está registrado) -->
+            {% with mensajes = get_flashed_messages() %}
+                {% if mensajes %}
+                    <div role="alert">
+                        {% for m in mensajes %}
+                            <p>{{ m }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Formulario completo de 5 campos enviado por POST a /registro -->
+            <form action="/registro" method="POST">
+                <!-- Campo 1: Nombre completo con label enlazado -->
+                <label for="nombre">Nombre completo:</label>
+                <input type="text" id="nombre" name="nombre" required aria-required="true" placeholder="Tu nombre">
+
+                <!-- Campo 2: Correo electrónico con validación HTML5 de email -->
+                <label for="correo">Correo:</label>
+                <input type="email" id="correo" name="correo" required aria-required="true" placeholder="tu@correo.com">
+
+                <!-- Campo 3: Número de teléfono con teclado numérico en móviles (type="tel") -->
+                <label for="telefono">Teléfono:</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="477 123 4567">
+
+                <!-- Campo 4: Contraseña obligatoria -->
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" name="password" required aria-required="true">
+
+                <!-- Campo 5: Comentario o referencia de cómo conoció la cafetería -->
+                <label for="comentario">¿Cómo nos conociste?</label>
+                <input type="text" id="comentario" name="comentario" placeholder="Instagram, amigos, etc.">
+
+                <!-- Botón para procesar el registro -->
+                <button type="submit">Crear Cuenta</button>
+            </form>
+            <!-- Enlace hacia el inicio de sesión si el usuario ya tiene cuenta -->
+            <p>¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></p>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2026 Ébano &reg; &mdash; Romita, Guanajuato</p>
+    </footer>
+</body>
+</html>    <nav>
+        <a href="/">Inicio</a>
+        <a href="/login">Iniciar Sesión</a>
+    </nav>
+    <main>
+        <section>
+            <h2>Registro &mdash; 5 campos</h2>
+            <!-- Mensajes de Flask -->
+            {% with mensajes = get_flashed_messages() %}
+                {% if mensajes %}
+                    {% for m in mensajes %}
+                        <p>{{ m }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            <!-- form de registro, 5 campos: nombre, correo, teléfono, contraseña, confirmar -->
+            <form action="/registro" method="POST">
+                <!-- 1. Nombre -->
+                <label for="nombre">Nombre completo:</label>
+                <input type="text" id="nombre" name="nombre" required aria-required="true" placeholder="Tu nombre">
+                <!-- 2. Correo -->
+                <label for="correo">Correo:</label>
+                <input type="email" id="correo" name="correo" required aria-required="true" placeholder="tu@correo.com">
+                <!-- 3. Teléfono -->
+                <label for="telefono">Teléfono:</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="477 123 4567">
+                <!-- 4. Contraseña -->
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" name="password" required aria-required="true">
+                <!-- 5. Confirmar / Comentario -->
+                <label for="comentario">¿Cómo nos conociste?</label>
+                <input type="text" id="comentario" name="comentario" placeholder="Instagram, amigos, etc.">
+                <!-- Botón enviar -->
+                <button type="submit">Crear Cuenta</button>
+            </form>
+            <p>¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Ébano &reg; &mdash; Romita, Guanajuato</p>
+    </footer>
+</body>
+</html>

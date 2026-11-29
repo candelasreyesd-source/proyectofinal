@@ -1,0 +1,140 @@
+<!-- DOCTYPE HTML5 -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- charset para tildes -->
+    <meta charset="UTF-8">
+    <!-- viewport para celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título pestaña -->
+    <title>Iniciar Sesión &mdash; ÉBANO</title>
+    <!-- CSS de Ébano -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Favicon --<!-- Declara que el documento es HTML5 válido -->
+<!DOCTYPE html>
+<!-- Etiqueta raíz en español -->
+<html lang="es">
+<!-- Cabecera con metadatos, estilos y favicon -->
+<head>
+    <!-- Codificación de caracteres UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- Adaptación responsiva a pantallas móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título de la pestaña -->
+    <title>Iniciar Sesión &mdash; ÉBANO</title>
+    <!-- Enlace a la hoja de estilos CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Enlace al favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon.png') }}">
+</head>
+<!-- Cuerpo visible de la página -->
+<body>
+    <!-- Encabezado de la vista de acceso -->
+    <header>
+        <h1>ÉBANO</h1>
+        <p>Iniciar Sesión</p>
+    </header>
+
+    <!-- Barra de navegación con rol ARIA -->
+    <nav role="navigation" aria-label="Navegación principal">
+        <!-- Enlace a la página de inicio -->
+        <a href="/">Inicio</a>
+        <!-- Enlace al formulario de creación de cuenta -->
+        <a href="/registro">Crear Cuenta</a>
+    </nav>
+
+    <!-- Contenido principal (crece automáticamente con flex: 1 para mantener el footer abajo) -->
+    <main>
+        <!-- Sección del formulario de inicio de sesión -->
+        <section>
+            <h2>Bienvenido de nuevo</h2>
+            <!-- Bloque de mensajes flash para errores de autenticación -->
+            {% with mensajes = get_flashed_messages() %}
+                {% if mensajes %}
+                    <!-- role="alert" anuncia inmediatamente cualquier error a lectores de pantalla -->
+                    <div role="alert">
+                        {% for m in mensajes %}
+                            <p>{{ m }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Formulario que envía correo y contraseña por POST a /login -->
+            <form action="/login" method="POST">
+                <!-- Etiqueta enlazada al campo de correo -->
+                <label for="correo">Correo:</label>
+                <!-- Campo de tipo email obligatorio y accesible -->
+                <input type="email" id="correo" name="correo" required aria-required="true" placeholder="tu@correo.com">
+
+                <!-- Etiqueta enlazada al campo de contraseña -->
+                <label for="password">Contraseña:</label>
+                <!-- Campo de tipo password que oculta los caracteres escritos -->
+                <input type="password" id="password" name="password" required aria-required="true" placeholder="Tu contraseña">
+
+                <!-- Botón para enviar los datos de acceso -->
+                <button type="submit">Entrar</button>
+            </form>
+            <!-- Enlace secundario hacia el registro de nuevos usuarios -->
+            <p>¿No tienes cuenta? <a href="/registro">Regístrate aquí</a></p>
+        </section>
+    </main>
+
+    <!-- Pie de página fijado en el borde inferior gracias a Flexbox -->
+    <footer>
+        <p>&copy; 2026 Ébano Casa del Café &reg;</p>
+    </footer>
+</body>
+</html>>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+</head>
+<body>
+    <!-- header -->
+    <header>
+        <h1>ÉBANO</h1>
+        <p>Iniciar Sesión</p>
+    </header>
+    <!-- nav -->
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/registro">Crear Cuenta</a>
+    </nav>
+    <!-- main -->
+    <main>
+        <!-- section del formulario -->
+        <section>
+            <h2>Bienvenido de nuevo</h2>
+            <!-- Muestra mensajes de error de Flask, viene de SQLite -->
+            {% with mensajes = get_flashed_messages() %}
+                <!-- if hay mensajes -->
+                {% if mensajes %}
+                    <!-- for por cada mensaje -->
+                    {% for m in mensajes %}
+                        <!-- p con el mensaje -->
+                        <p>{{ m }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            <!-- form envía a /login con método POST -->
+            <form action="/login" method="POST">
+                <!-- label asociado al input con for -->
+                <label for="correo">Correo:</label>
+                <!-- input tipo email, required y aria-required para accesibilidad -->
+                <input type="email" id="correo" name="correo" required aria-required="true" placeholder="tu@correo.com">
+                <!-- label contraseña -->
+                <label for="password">Contraseña:</label>
+                <!-- input tipo password -->
+                <input type="password" id="password" name="password" required aria-required="true" placeholder="Tu contraseña">
+                <!-- button para enviar -->
+                <button type="submit">Entrar</button>
+            </form>
+            <!-- Enlace a registro -->
+            <p>¿No tienes cuenta? <a href="/registro">Regístrate aquí</a></p>
+        </section>
+    </main>
+    <!-- footer -->
+    <footer>
+        <p>&copy; 2026 Ébano Casa del Café &reg;</p>
+    </footer>
+</body>
+</html>
